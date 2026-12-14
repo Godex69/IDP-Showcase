@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDP — Internal Developer Platform &amp; Multi-Hour Agentic Workspace</title>
+  <meta name="description" content="Interactive architecture showcase for IDP (GPT Memory): Multi-Hour Detached Agent Runtime, AES-256-GCM External MCP Gateway, 3-Tier Hierarchical Memory &amp; Embedded AST Codebase Graph." />
+  <style>
+    :root {
+      --bg: #060a13;
+      --bg-elev: #0c1322;
+      --bg-card: #10192b;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.09), transparent 40%),
+                  radial-gradient(circle at 85% 12%, rgba(52,211,153,0.08), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 10, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+    .nav-links { display: flex; gap: 20px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    header.hero { padding: 64px 0 44px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(16, 25, 43, 0.9); border: 1px solid var(--border-hi);
+      font-size: 12px; font-weight: 600; color: var(--cyan); letter-spacing: 0.4px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -1.2px;
+      margin-bottom: 16px;
+    }
+    .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub { font-size: 17.5px; color: var(--muted); max-width: 780px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border-hi); background: var(--bg-card); color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--cyan); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #059669); border-color: transparent; color: #fff; }
+
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .metric { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .metric-val { font-family: var(--mono); font-size: 22px; font-weight: 800; }
+    .metric-lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 48px 0; border-top: 1px solid rgba(30,41,59,0.65); }
+    h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .sec-lead { color: var(--muted); margin-bottom: 26px; max-width: 760px; font-size: 15px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .tag {
+      display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px; background: rgba(56,189,248,0.12); color: var(--cyan);
+    }
+
+    .sim-box {
+      background: var(--bg-elev); border: 1px solid var(--border-hi); border-radius: 16px;
+      padding: 24px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px;
+    }
+    @media (max-width: 840px) { .sim-box { grid-template-columns: 1fr; } }
+    .control { margin-bottom: 18px; }
+    .control label {
+      display: flex; justify-content: space-between; font-size: 13px; font-weight: 600;
+      margin-bottom: 6px; color: var(--text);
+    }
+    .control label span { font-family: var(--mono); color: var(--cyan); }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .sim-readout {
+      background: #070d19; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; font-family: var(--mono); font-size: 12.5px;
+    }
+    .bar-track {
+      height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0 14px;
+      position: relative;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease, background 0.2s ease; }
+    .hwm-mark { position: absolute; left: 75%; top: 0; bottom: 0; width: 2px; background: var(--amber); }
+    .sim-status {
+      padding: 10px 12px; border-radius: 8px; margin-top: 12px; font-size: 12px; line-height: 1.5;
+      border: 1px solid var(--border-hi); background: rgba(15,23,42,0.8);
+    }
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sim-kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .sim-kpi .k { font-size: 11px; color: var(--dim); }
+    .sim-kpi .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-hi);
+      background: var(--bg-card); color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.15); border-color: var(--cyan); color: var(--text); }
+    .shot-frame {
+      border: 1px solid var(--border-hi); border-radius: 14px; overflow: hidden;
+      background: #05080f; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .shot-frame img { width: 100%; display: block; }
+
+    .layers { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
+    @media (max-width: 780px) { .layers { grid-template-columns: 1fr; } }
+    .layer-list { display: flex; flex-direction: column; gap: 8px; }
+    .layer-btn {
+      text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
+      cursor: pointer; font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    }
+    .layer-btn.active { border-color: var(--emerald); color: var(--text); background: rgba(52,211,153,0.1); }
+    .layer-detail {
+      background: var(--bg-elev); border: 1px solid var(--border-hi); border-radius: 14px; padding: 22px;
+    }
+    .rule-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    .rule-list li { padding: 8px 12px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); }
+
+    .api-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+    .api-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+    .api-route { font-family: var(--mono); color: var(--cyan); font-size: 12px; font-weight: 700; word-break: break-all; }
+    .api-desc { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+    footer {
+      padding: 40px 0 60px; border-top: 1px solid var(--border);
+      color: var(--dim); font-size: 13.5px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-dot"></span> IDP · Architecture Showcase</div>
+      <div class="nav-links">
+        <a href="#simulator">Runtime Simulator</a>
+        <a href="#interface">UI Preview</a>
+        <a href="#layers">Layer Fences</a>
+        <a href="#api">24 API Routes</a>
+        <a href="https://github.com/Godex69/IDP-Showcase" target="_blank" rel="noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="pill">● VERIFIED SYSTEMS ARCHITECTURE · ZERO PROPRIETARY SECRETS</div>
+    <h1><span class="grad">IDP</span> — Internal Developer Platform &amp; Multi-Hour Agentic Workspace</h1>
+    <p class="hero-sub">
+      Engineered by <strong>Soumik Datta (@Godex69)</strong> on Next.js 16.2, React 19, Vercel AI SDK v7, Redis, Mem0, and MCP.
+      Built for multi-hour detached autonomous runs, AES-256-GCM encrypted MCP plugin connectors, 3-tier hierarchical memory, and live AST codebase graph intelligence.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#simulator">Launch Runtime Simulator</a>
+      <a class="btn" href="https://github.com/Godex69/IDP-Showcase/blob/main/README.md" target="_blank" rel="noreferrer">Read Full Documentation</a>
+      <a class="btn" href="https://github.com/Godex69" target="_blank" rel="noreferrer">GitHub @Godex69</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val" style="color:var(--cyan)">23,764</div><div class="metric-lbl">Production TS/TSX LOC</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--emerald)">48 / 48</div><div class="metric-lbl">Vitest Tests Passing (15 Suites)</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--violet)">24</div><div class="metric-lbl">REST &amp; SSE API Routes</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--amber)">0 Cap</div><div class="metric-lbl">Behavioral Loop Governor</div></div>
+      <div class="metric"><div class="metric-val" style="color:var(--rose)">AES-256-GCM</div><div class="metric-lbl">MCP Credentials at Rest</div></div>
+    </div>
+  </header>
+
+  <section id="simulator" class="container">
+    <h2>Interactive Multi-Hour Agent Runtime Simulator</h2>
+    <p class="sec-lead">
+      Explore how IDP’s <strong>Prefix-Stable Epoch Compactor</strong>, <strong>Zero-Hard-Cap Behavioral Governor</strong>, and <strong>2-Tier Tool Cache</strong> behave across long autonomous runs.
+    </p>
+    <div class="sim-box">
+      <div>
+        <div class="control">
+          <label>Autonomous Tool Steps Executed <span id="v-steps">42 steps</span></label>
+          <input id="in-steps" type="range" min="1" max="500" value="42" />
+        </div>
+        <div class="control">
+          <label>Raw Context Window Pressure <span id="v-ctx">68%</span></label>
+          <input id="in-ctx" type="range" min="10" max="100" value="68" />
+        </div>
+        <div class="control">
+          <label>Consecutive Identical Tool Repeats <span id="v-rep">1</span></label>
+          <input id="in-rep" type="range" min="0" max="4" value="1" />
+        </div>
+        <div class="control">
+          <label>Consecutive All-Error Steps <span id="v-err">0</span></label>
+          <input id="in-err" type="range" min="0" max="9" value="0" />
+        </div>
+        <div class="control">
+          <label>Repeated / Overlapping File Reads <span id="v-reads">18 calls</span></label>
+          <input id="in-reads" type="range" min="0" max="60" value="18" />
+        </div>
+      </div>
+
+      <div class="sim-readout">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--muted)">ACTIVE PROMPT FILL (75% HWM LINE)</span>
+          <span id="out-fill-label" style="color:var(--emerald);font-weight:700">68% (Epoch 0)</span>
+        </div>
+        <div class="bar-track">
+          <div id="out-bar" class="bar-fill" style="width:68%;background:var(--emerald)"></div>
+          <div class="hwm-mark" title="75% High-Water Mark"></div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-kpi"><div class="k">KV / PROMPT CACHE HIT</div><div id="out-kv" class="v" style="color:var(--cyan)">~92% warm</div></div>
+          <div class="sim-kpi"><div class="k">GOVERNOR STATE</div><div id="out-gov" class="v" style="color:var(--emerald)">FLOWING</div></div>
+          <div class="sim-kpi"><div class="k">TIER-1/2 TOKENS SAVED</div><div id="out-saved" class="v" style="color:var(--violet)">~32,400 tok</div></div>
+          <div class="sim-kpi"><div class="k">HARD STEP CAP</div><div class="v" style="color:var(--amber)">NONE (∞)</div></div>
+        </div>
+
+        <div id="out-msg" class="sim-status"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px" class="shot-frame">
+      <img src="./assets/agent-runtime-architecture.svg" alt="IDP Multi-Hour Detached Agent Runtime Diagram" />
+    </div>
+  </section>
+
+  <section id="interface" class="container">
+    <h2>Live Workspace Interface (Sanitized Captures)</h2>
+    <p class="sec-lead">
+      Switch between Dark and Light modes captured from IDP running locally on Next.js 16.2 + React 19 + Assistant-UI with zero private thread data exposed.
+    </p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setShot('dark', this)">Dark Mode Workspace</button>
+      <button class="tab-btn" onclick="setShot('light', this)">Light Mode Workspace</button>
+    </div>
+    <div class="shot-frame">
+      <img id="shot-img" src="./assets/screenshots/workspace-dark.png" alt="IDP Workspace Interface" />
+    </div>
+  </section>
+
+  <section id="layers" class="container">
+    <h2>ESLint-Enforced Strict Layered Architecture</h2>
+    <p class="sec-lead">
+      Every layer boundary in IDP is enforced at lint/build time via <code>no-restricted-imports</code> in <code>eslint.config.mjs</code>. Select a layer to inspect its contract.
+    </p>
+    <div class="layers">
+      <div class="layer-list" id="layer-list"></div>
+      <div class="layer-detail" id="layer-detail"></div>
+    </div>
+  </section>
+
+  <section id="api" class="container">
+    <h2>24-Route REST &amp; SSE API Surface</h2>
+    <p class="sec-lead">Filter all 24 Next.js App Router backend endpoints across Detached Runs, External MCP Gateway, 3-Tier Memory, and Codebase Graph.</p>
+    <div class="tabs" id="api-tabs"></div>
+    <div class="api-grid" id="api-grid"></div>
+  </section>
+
+  <section class="container">
+    <h2>Engineering Case Studies</h2>
+    <p class="sec-lead">Dive into the detailed Markdown architecture specifications hosted in this repository:</p>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">01 · AGENT RUNTIME</span>
+        <h3 style="margin-top:10px">Multi-Hour Detached Agent Runtime</h3>
+        <p>Redis chunk replay, 15s SSE heartbeats, behavioral loop governor, 75% → ~35% epoch compactor, and 2-tier tool result cache.</p>
+        <a href="https://github.com/Godex69/IDP-Showcase/blob/main/architecture/01-multi-hour-agent-runtime.md" target="_blank" rel="noreferrer">Read Case Study →</a>
+      </div>
+      <div class="card">
+        <span class="tag">02 · MCP SECURITY</span>
+        <h3 style="margin-top:10px">External MCP Plugin Gateway</h3>
+        <p>Streamable HTTP / SSE / STDIO connectors, AES-256-GCM credentials at rest, SSRF guardrails, and 16-session pool with in-flight protection.</p>
+        <a href="https://github.com/Godex69/IDP-Showcase/blob/main/architecture/02-mcp-plugin-gateway-security.md" target="_blank" rel="noreferrer">Read Case Study →</a>
+      </div>
+      <div class="card">
+        <span class="tag">03 · MEMORY &amp; AST</span>
+        <h3 style="margin-top:10px">3-Tier Memory &amp; Codebase Graph</h3>
+        <p>Pre-flight parallel hydration, Mem0 cached recall, atomic turn buffering, background episodic summarizer, and React Flow + Dagre AST graph.</p>
+        <a href="https://github.com/Godex69/IDP-Showcase/blob/main/architecture/03-hierarchical-memory-and-codebase-graph.md" target="_blank" rel="noreferrer">Read Case Study →</a>
+      </div>
+      <div class="card">
+        <span class="tag">04 · VERIFICATION</span>
+        <h3 style="margin-top:10px">Layered Architecture &amp; Test Matrix</h3>
+        <p>ESLint import fences, verified 23.7K LOC distribution, complete 24-route contract catalog, and 15-suite / 48-test verification proof.</p>
+        <a href="https://github.com/Godex69/IDP-Showcase/blob/main/architecture/04-layered-architecture-and-verification.md" target="_blank" rel="noreferrer">Read Case Study →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div><strong>IDP Public Architecture Showcase</strong> · Built by Soumik Datta (<a href="https://github.com/Godex69" target="_blank" rel="noreferrer">@Godex69</a>)</div>
+    <div>MIT License (Docs &amp; Showcase) · Zero Secrets Committed</div>
+  </footer>
+
+  <script>
+    const elSteps = document.getElementById("in-steps");
+    const elCtx = document.getElementById("in-ctx");
+    const elRep = document.getElementById("in-rep");
+    const elErr = document.getElementById("in-err");
+    const elReads = document.getElementById("in-reads");
+
+    function updateSim() {
+      const steps = +elSteps.value;
+      const rawCtx = +elCtx.value;
+      const rep = +elRep.value;
+      const err = +elErr.value;
+      const reads = +elReads.value;
+
+      document.getElementById("v-steps").textContent = steps + " steps";
+      document.getElementById("v-ctx").textContent = rawCtx + "%";
+      document.getElementById("v-rep").textContent = String(rep);
+      document.getElementById("v-err").textContent = String(err);
+      document.getElementById("v-reads").textContent = reads + " calls";
+
+      const compacted = rawCtx >= 75;
+      const activeFill = compacted ? Math.min(62, 35 + Math.round((rawCtx - 75) * 0.9)) : rawCtx;
+      const epoch = compacted ? 1 : 0;
+
+      const bar = document.getElementById("out-bar");
+      bar.style.width = activeFill + "%";
+      bar.style.background = compacted ? "var(--violet)" : activeFill >= 65 ? "var(--amber)" : "var(--emerald)";
+      document.getElementById("out-fill-label").textContent = activeFill + "% (Epoch " + epoch + ")";
+      document.getElementById("out-fill-label").style.color = compacted ? "var(--violet)" : "var(--emerald)";
+
+      document.getElementById("out-kv").textContent = compacted ? "Re-warming after 1-shot compact" : "~91% prefix warm";
+
+      let gov = "FLOWING";
+      let govColor = "var(--emerald)";
+      let msg = "";
+
+      if (err >= 8) {
+        gov = "HALT: error_spiral";
+        govColor = "var(--rose)";
+        msg = "Governor halted cleanly after " + err + " consecutive all-error steps with explicit diagnostic reason.";
+      } else if (err >= 5) {
+        gov = "STEER (Error Recovery)";
+        govColor = "var(--amber)";
+        msg = "Governor injected recovery steering after " + err + " consecutive all-error steps (halts at 8).";
+      } else if (rep >= 3) {
+        gov = "INTERVENE (Repeat)";
+        govColor = "var(--amber)";
+        msg = "Detected " + rep + "x identical tool calls: injected steering message + removed stuck tool from activeTools for 1 step.";
+      } else if (compacted) {
+        msg = "Crossed 75% HWM: executed single-shot epoch compaction down to ~35% into a structured Working Memory Checkpoint without splitting tool-call/result pairs. Historical <think> traces stripped.";
+      } else {
+        msg = "Zero prefix mutations below 75% HWM (preserving upstream KV cache). Detached Redis chunk log active with 15s SSE heartbeats across " + steps + " steps.";
+      }
+
+      const govEl = document.getElementById("out-gov");
+      govEl.textContent = gov;
+      govEl.style.color = govColor;
+      document.getElementById("out-saved").textContent = "~" + (reads * 1800).toLocaleString() + " tok";
+      document.getElementById("out-msg").textContent = msg;
+    }
+
+    [elSteps, elCtx, elRep, elErr, elReads].forEach(el => el.addEventListener("input", updateSim));
+    updateSim();
+
+    window.setShot = function(mode, btn) {
+      document.getElementById("shot-img").src = mode === "light"
+        ? "./assets/screenshots/workspace-light.png"
+        : "./assets/screenshots/workspace-dark.png";
+      btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    };
+
+    const layersData = [
+      {
+        id: "components", name: "components/ (10,198 LOC)", badge: "React 19 · Zustand · Artifacts",
+        desc: "Client UI components, Zustand stores (cbm-store, mcp-plugins-store, pipeline-status-store), MCP connector drawers, Memory dashboard, and lazy artifact renderers (Mermaid, Draw.io, React Flow, Recharts, KaTeX, Three.js, Python).",
+        allowed: "Fetch/SSE calls to /api/* and client-safe types from lib/.",
+        blocked: "ESLint ERROR if importing @/server/**, @/app/api/**, ioredis, mem0ai, @openrouter/ai-sdk-provider, or @ai-sdk/openai."
+      },
+      {
+        id: "api", name: "app/api/ (24 Routes)", badge: "Next.js 16 App Router Handlers",
+        desc: "Thin HTTP and Server-Sent Events (SSE) controllers validating request payloads, managing stream responses, and delegating all business logic to server/services/.",
+        allowed: "Calls to server/services/* and server/events/*.",
+        blocked: "ESLint ERROR if importing ioredis, mem0ai, @openrouter/ai-sdk-provider, or @ai-sdk/openai directly."
+      },
+      {
+        id: "services", name: "server/services/ (7,988 LOC)", badge: "Core Business Logic & Runtime",
+        desc: "Hosts the Multi-Hour Agent Runtime (orchestrator, governor, compactor, 2-tier tool cache), Chat Pipeline, External MCP Pool/Registry, 3-Tier Memory Engine, Codebase Graph Service, Attachments, Models, and Metrics.",
+        allowed: "Calls to server/providers/*, server/repositories/*, and server/events/*.",
+        blocked: "ESLint ERROR if importing from @/app/**."
+      },
+      {
+        id: "providers", name: "server/providers/ (805 LOC)", badge: "External Integrations & SDKs",
+        desc: "Isolated adapters for OpenRouter, Kimi, Experiential Labs, Mem0, External MCP transports (Streamable HTTP / SSE / STDIO with SSRF checks), and codebase-memory-mcp.",
+        allowed: "External SDKs and shared lib/ types.",
+        blocked: "ESLint ERROR if importing from @/app/**."
+      },
+      {
+        id: "repositories", name: "server/repositories/ (1,086 LOC)", badge: "Sole Persistence Layer",
+        desc: "Exclusive owner of Redis data structures (threads, detached run chunk logs, thread memory, AES-256-GCM encrypted MCP connectors) and per-thread filesystem workspaces.",
+        allowed: "ioredis, Node crypto, and fs operations.",
+        blocked: "ESLint ERROR if importing from @/app/** or @/components/**."
+      }
+    ];
+
+    const layerListEl = document.getElementById("layer-list");
+    const layerDetailEl = document.getElementById("layer-detail");
+
+    function renderLayer(idx) {
+      const l = layersData[idx];
+      layerListEl.querySelectorAll(".layer-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      layerDetailEl.innerHTML =
+        "<span class='tag'>" + l.badge + "</span>" +
+        "<h3 style='margin-top:10px;font-size:19px'>" + l.name + "</h3>" +
+        "<p style='color:var(--muted);margin-top:8px;font-size:14px'>" + l.desc + "</p>" +
+        "<ul class='rule-list'>" +
+          "<li><strong style='color:var(--emerald)'>Allowed:</strong> " + l.allowed + "</li>" +
+          "<li><strong style='color:var(--rose)'>ESLint Fence:</strong> " + l.blocked + "</li>" +
+        "</ul>";
+    }
+
+    layersData.forEach((l, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "layer-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = l.name;
+      btn.onclick = () => renderLayer(idx);
+      layerListEl.appendChild(btn);
+    });
+    renderLayer(0);
+
+    const apis = [
+      { cat: "Chat & Runs", route: "GET / POST /api/chat", desc: "Load thread history or spawn a detached multi-hour agent run." },
+      { cat: "Chat & Runs", route: "DELETE /api/chat/message", desc: "Delete a specific message pair from Redis thread history." },
+      { cat: "Chat & Runs", route: "POST /api/chat/attachments", desc: "Validate and extract PDF/image/file attachment payloads." },
+      { cat: "Chat & Runs", route: "GET /api/chat/runs", desc: "List active and recent detached agent runs for a thread." },
+      { cat: "Chat & Runs", route: "GET /api/chat/runs/[runId]", desc: "Inspect detached run status, steps, and metadata." },
+      { cat: "Chat & Runs", route: "GET /api/chat/runs/[runId]/stream", desc: "Reconnect SSE stream with Redis chunk replay + 15s heartbeats." },
+      { cat: "Chat & Runs", route: "POST /api/chat/runs/[runId]/cancel", desc: "Trigger server-owned AbortController to halt a run cleanly." },
+      { cat: "Platform", route: "GET/POST/PATCH/DELETE /api/threads", desc: "Full conversation thread CRUD lifecycle in Redis." },
+      { cat: "Platform", route: "GET /api/models", desc: "Aggregated multi-provider model catalog (OpenRouter, Kimi, XLabs)." },
+      { cat: "Platform", route: "GET / DELETE /api/health", desc: "Live service probes (Redis, LLMs, Mem0) & token/cost metrics." },
+      { cat: "MCP Gateway", route: "GET / POST /api/v1/mcp/connectors", desc: "List redacted connectors or create/import mcpServers JSON." },
+      { cat: "MCP Gateway", route: "GET/PATCH/DELETE /api/v1/mcp/connectors/[id]", desc: "Manage connector config, AES-256-GCM secrets & pooled session." },
+      { cat: "MCP Gateway", route: "POST /api/v1/mcp/connectors/[id]/test", desc: "Verify SSRF-safe connectivity, discover tools & hash schemas." },
+      { cat: "3-Tier Memory", route: "GET/DELETE /api/v1/memory/thread/[threadId]", desc: "Inspect or clear episodes, pending turns, decisions & bug fixes." },
+      { cat: "3-Tier Memory", route: "GET /api/v1/memory/thread/[threadId]/events", desc: "Live SSE status stream for background memory summarization." },
+      { cat: "3-Tier Memory", route: "POST /api/v1/memory/thread/[threadId]/summarize", desc: "Trigger explicit episodic summarization for latest turn." },
+      { cat: "3-Tier Memory", route: "DELETE /api/v1/memory/thread/[threadId]/summary/[id]", desc: "Delete a single thread memory episode summary." },
+      { cat: "Codebase Graph", route: "GET /api/v1/codebase/[threadId]", desc: "Read per-thread AST workspace status and indexed stats." },
+      { cat: "Codebase Graph", route: "POST /api/v1/codebase/[threadId]/upload", desc: "Upload repository workspace snapshot for thread isolation." },
+      { cat: "Codebase Graph", route: "POST /api/v1/codebase/[threadId]/index", desc: "Run codebase-memory-mcp AST indexing on uploaded workspace." },
+      { cat: "Codebase Graph", route: "GET /api/v1/codebase/[threadId]/graph", desc: "Serve cached AST nodes/edges to React Flow + Dagre drawer." },
+      { cat: "Codebase Graph", route: "POST /api/v1/codebase/[threadId]/tool", desc: "Execute codebase-memory-mcp graph query tool directly." },
+      { cat: "Codebase Graph", route: "POST /api/v1/codebase/[threadId]/reset", desc: "Clear workspace files and evict cached AST graph snapshot." },
+      { cat: "Codebase Graph", route: "GET /api/v1/codebase/[threadId]/events", desc: "Real-time SSE progress stream for AST indexing and sync." }
+    ];
+
+    const cats = ["All (24)", "Chat & Runs", "Platform", "MCP Gateway", "3-Tier Memory", "Codebase Graph"];
+    const apiTabs = document.getElementById("api-tabs");
+    const apiGrid = document.getElementById("api-grid");
+
+    function renderApis(cat) {
+      apiTabs.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.textContent === cat));
+      const list = cat.startsWith("All") ? apis : apis.filter(a => a.cat === cat);
+      apiGrid.innerHTML = list.map(a =>
+        "<div class='api-item'><div class='api-route'>" + a.route + "</div><div class='api-desc'>" + a.desc + "</div></div>"
+      ).join("");
+    }
+
+    cats.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = c;
+      btn.onclick = () => renderApis(c);
+      apiTabs.appendChild(btn);
+    });
+    renderApis("All (24)");
+  </script>
+</body>
+</html>

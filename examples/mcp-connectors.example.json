@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "bridgex-workspace": {
+      "transport": "streamable-http",
+      "url": "<YOUR_MCP_STREAMABLE_HTTP_ENDPOINT>",
+      "authType": "bearer",
+      "bearerToken": "<YOUR_BEARER_TOKEN>"
+    },
+    "docs-knowledge-sse": {
+      "transport": "sse",
+      "url": "<YOUR_MCP_SSE_ENDPOINT>",
+      "headers": {
+        "x-api-key": "<YOUR_API_KEY>"
+      }
+    },
+    "local-filesystem-stdio": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/sandbox"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
